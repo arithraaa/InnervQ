@@ -1,0 +1,33 @@
+{
+  "title": "TrkA abundance is increased in cutaneous nerves in bortezomib-induced neuropathy",
+  "authors": "Yuying Jin, Annemarie Sodmann, Robert Blum, Claudia Sommer, K. Martin Kortüm, Julian Brennecke, Annett Wieser, Nicola Giordani, Johanna Güse, Laura Jähnel, Calvin Terhorst, Leon Flamm, Eva Runau, Daniel Schirmer and Nadine Cebulla",
+  "repository": "Zenodo, 2025",
+  "doi": "https://doi.org/10.5281/zenodo.15773443",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13238710/",
+  "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+  "zip": "TrkA_Split.zip",
+  "field": "13421_Series001",
+  "member_sha256": {
+    "TrkA_Split/13421/PGP/13421_Series001.tif": "bc1017a7c7a64d3fc3d6455db7cb3e513f1e7caf97be0c96f50f2ac6fad4eba6",
+    "TrkA_Split/13421/DAPI/13421_Series001.tif": "ddf28bb69b7df9fb4ac272549d6ff752599e89de05c508e193e16ada3250bce9",
+    "TrkA_Split/13421/PGP_pred/masks/13421_Series001.png": "f9871c8eab70ce30938a3dfd2e9e844c4f6f6c7e8baed2e55cc45fdd610d6e60",
+    "TrkA_Split/13421/PGP_epi/masks/13421_Series001.png": "1dd58d872a72de1a9719d8af02cd7f61834706d12a50d7f6002bb8323c2c9eb1"
+  },
+  "shape_yx": [
+    2048,
+    2048
+  ],
+  "display": "PGP9.5 and DAPI, windowed pseudocolor. Display pixels never enter the transform.",
+  "signal": "PGP_pred/masks, supplied prediction. No manual ground truth.",
+  "path": "PGP_epi/masks, predicted epidermal band. Deeper full-width 0.5 isoline, left to right.",
+  "changes": "InnervQ rotated all planes 90 degrees counterclockwise. No XY resampling for analysis. The overlay, contour selection, display transform and measurements are derivative work.",
+  "calibration": "Pixel units. ImageJ X/Y resolution is 3.106482 pixels per micron. The article reports 610 nm/px for epifluorescence. The mapping is unresolved.",
+  "scope": "One field selected for a continuous boundary and visible predicted mask. No wound, diagnosis, pain label or treatment contrast is assigned.",
+  "vertices": 4043,
+  "mask_pixels": 49275,
+  "derived_sha256": {
+    "mask.png": "c44b00c4adb5224d74e5c3d1972747729cd890ccbfe6e89abfb78daa6b0e70d9",
+    "epidermis.png": "6d66db6f835e498dc4df25cbbb1deadfeae3a7dc41c0a5ccbd91601f43664071",
+    "boundary.csv": "ad0dd71f2f9bd3b69f7e9e1f34a12ca6e2d1ec75bf8636c80f6faa0e7b1856b9"
+  }
+}
