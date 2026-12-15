@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite InnervQ when reporting software results. Cite the original dataset separately if you use the reference field."
+type: software
+title: "InnervQ"
+version: "2.0.0"
+authors:
+  - family-names: Das
+    given-names: Arithra
+abstract: "A browser and Python tool for two-dimensional distance profiles along open and closed boundaries in microscopy. Exports sampled distances and contiguous gap intervals."
+url: "https://innervq.com/"
+keywords:
+  - microscopy
+  - cutaneous innervation
+  - morphometry
+  - Euclidean distance transform
+
