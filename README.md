@@ -1,10 +1,21 @@
 # InnervQ
 
-Measure the distance from a traced tissue edge to the nearest nerve-positive pixel. InnervQ reports the fraction of the edge within a chosen distance and the location and length of every gap beyond it.
+InnervQ measures distances between labeled structures in two-dimensional images. Compare vessel pixels with nearby nerve staining, test how a second set of masks changes the result, or trace gaps along a tissue edge.
 
-[Open the browser tool](https://innervq.com/) · [Image guide](GUIDE.md) · [Python CLI](CLI.md) · [Citation](CITATION.cff)
+[Research figures](https://innervq.com/) · [Boundary workbench](https://innervq.com/workbench/) · [Image guide](GUIDE.md) · [Python CLI](CLI.md) · [Citation](CITATION.cff)
 
-This repository contains the Python command-line implementation, its tests, the public reference inputs and user documentation. The CLI can replay a browser analysis from the exported mask and boundary.
+## Reproduce the spatial analyses
+
+[Run InnervQ in Colab](https://colab.research.google.com/github/arithrad7-netizen/InnervQ/blob/main/InnervQ.ipynb) or download the [notebook](InnervQ.ipynb). The default run uses embedded public measurements and needs no image upload. For sensitive images, run the CLI locally or use the browser tool.
+
+| Analysis | Question | Reproduction files |
+| --- | --- | --- |
+| [Nerves and vessels](https://innervq.com/) | Does the result depend on the tissue chosen for comparison? | [151 fields and regional counts](https://innervq.com/evidence/InnervQ-proximity.zip) |
+| [Mask comparison](https://innervq.com/mask-comparison/) | Does a second pair of registered masks change proximity? | [Python instructions](VALIDATION.md) · [Script](innervq_validate.py) |
+| [Field replacement](https://innervq.com/field-choice/) | Does an area match persist in other images from the same folders? | [Two-archive tables and code](https://innervq.com/evidence/InnervQ-validation.zip) |
+| [Human skin atlas](https://innervq.com/skin-atlas/) | How sensitive is a separate cell-neighborhood estimate to the reference? | [Section measurements, source replay and tests](https://innervq.com/evidence/InnervQ-validation.zip) |
+
+The skin masks are predictions. The example compares a nerve mask with its own centerline. The independent atlas measures cell positions. Paired manual tracings of nerves and vessels in skin are still needed for a direct accuracy check.
 
 ## Run the reference field
 
@@ -14,7 +25,7 @@ From this directory, use Python 3.12 and a clean virtual environment.
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_innervq test_samples
+python -m unittest -v test_innervq test_samples test_mask_comparison
 python innervq.py --mask reference/mask.png --boundary reference/boundary.csv --step 1 --cutoff 20 --out reference-run
 ```
 

@@ -1,6 +1,6 @@
 # Measuring a tissue edge in InnervQ
 
-[Open the inspector](https://innervq.com/) · [Python options and file formats](CLI.md)
+[Open the inspector](https://innervq.com/workbench/) · [Python options and file formats](CLI.md) · [Compare registered nerve and vessel masks](VALIDATION.md)
 
 ## What is being measured?
 
