@@ -30,11 +30,15 @@ Dice is reported on the entire grid and inside eligible tissue. If both masks ar
 
 ## Evidence and limits
 
-The [notebook](InnervQ.ipynb) compares whole-tissue, depth and local references, demonstrates the registered mask calculation, and reproduces field replacement and donor-weighted analyses. Its default run uses public tables and examples. The two downloadable replay packages contain scripts for processing the underlying archives.
+The [notebook](InnervQ.ipynb) compares whole-tissue, depth and local references, demonstrates the registered mask calculation, and reproduces field replacement and donor-weighted analyses. Its default run uses public tables and examples. The linked replay packages contain scripts for processing the underlying archives.
 
 * [Jin et al., TrkA](https://doi.org/10.5281/zenodo.15773443) supplied model predictions. The eligible fields have no independent manual nerve–vessel labels in this analysis.
 * [Jin, TRPV1](https://doi.org/10.5281/zenodo.14651374) supplied a second set of tissue and nerve predictions for testing field choice. It lacks the paired vessel mask. Source folders have no verified participant mapping.
 * [Restrepo et al., human skin atlas](https://doi.org/10.5281/zenodo.16795569) supplied cell annotations and spatial coordinates for a different assay. The [study](https://doi.org/10.1038/s41588-026-02552-8) describes the tissue and cell labeling. The centroid analysis cannot assess the accuracy of the skin masks.
 * [CCM-Seg, Qiao et al.](https://doi.org/10.5281/zenodo.18779434) supplied repeated corneal nerve annotations. Reader agreement is specific to that tissue and task.
 
-Source data and adaptations use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Refer to the archive README for transformations and source filenames. Cite the original studies and [InnervQ](CITATION.cff) separately. The analyses are exploratory and have no clinical validation.
+The microscopy and atlas source data and adaptations above use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Refer to the archive README for transformations and source filenames. Cite the original studies and [InnervQ](CITATION.cff) separately. The analyses are exploratory and have no clinical validation.
+
+## Wound RNA
+
+The final study section of the notebook checks published cell labels and aggregate RNA counts from human skin. [Download the source scripts, accession list, checksums and counts](https://innervq.com/evidence/InnervQ-wound-marker.zip) to replay the analysis from four GEO series. The [wound analysis](https://innervq.com/wound-healing/) reports results separately for single cells, spatial spots and bulk samples. RNA recovery cannot establish nerve density or validate a microscopy mask.
