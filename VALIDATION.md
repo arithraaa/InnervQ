@@ -13,6 +13,22 @@ python innervq_validate.py --pred-nerve checks/example/nerve.png --pred-vessel c
 
 The signed quantities use prediction minus comparison in percentage points (pp). In field 95121_Series002, 218 of 43,298 eligible vessel pixels were near the original nerve prediction. With its centerline, 160 were near. The unadjusted shift is +0.134 pp. Subtracting a separately recomputed local reference gives a shift of −0.175 pp. All counts use the entire image regardless of the selected display crop.
 
+## Bound sensitivity to the vessel outline
+
+With four registered binary masks, compute the smallest and largest local difference allowed by a specified vessel overlap and band width. This is an adversarial check. It cannot measure reader accuracy. Choose a new directory name for the two hypothetical masks.
+
+```sh
+python -m unittest -v test_outline
+python innervq_outline.py --nerve checks/example/nerve.png --vessel checks/example/vessel.png --sub checks/example/sub.png --epi checks/example/epi.png --width-px 1 --min-dice 0.990 --save-masks extremes
+cd checks
+python outline_study.py
+python check_outline.py
+```
+
+At 1 px, only eligible sites sharing a side with an opposite vessel label can change. The original outline defines the band once. Add `--fixed-area` to keep the original eligible vessel count. Additions and deletions may be far apart. The solver recomputes the vessel weights in the local reference and rescores both output masks. The [analysis ZIP](https://innervq.com/evidence/InnervQ-validation.zip) includes the derivation, a 151-field replay, the plan and an independent optimality check.
+
+At eligible vessel Dice ≥ 0.990 per field with a 1 px band and variable area, the mean remained negative (−1.635 to −0.439 pp). Both signs were possible for 19 individual fields. Enlarging the band to 4 px allowed a positive mean only if area could change at this Dice setting. The bounds are conditional on fixed nerve and tissue predictions. They do not tell us which mask is correct or how often a reader would change the sign.
+
 ## Supply an independent reference
 
 All six masks must have the same pixel spacing, orientation, registration and shape. Use a single grayscale PNG or TIFF plane with values of zero and one foreground code (1, 255 or 65535). Verify the tissue guides, alignment and tracing provenance independently.

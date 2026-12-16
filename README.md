@@ -6,12 +6,17 @@ InnervQ measures distances between labeled structures in two-dimensional images.
 
 ## Reproduce the spatial analyses
 
+As skin heals, do the nerves that restore sensation grow back along new blood vessels? [Human tissue studies](https://pubmed.ncbi.nlm.nih.gov/21616974/) motivate the question. The 151 images analyzed here come from a separate [neuropathy study](https://doi.org/10.5281/zenodo.15773443) with no linked wound stages. They let us test how the choice of comparison tissue and vessel outlines affects a proximity measurement.
+
+The same masks gave a mean difference of +1.63 percentage points (pp) against whole tissue and −1.04 pp after matching by depth and location. Even the most favorable vessel edits along a 1 px band left the latter mean below zero when eligible Dice was at least 0.990 in every field. In 19 individual fields the sign could change. [See the limits for all 18 settings](https://innervq.com/evidence/validation/outline_summary.csv).
+
 [Run InnervQ in Colab](https://colab.research.google.com/github/arithrad7-netizen/InnervQ/blob/main/InnervQ.ipynb) or download the [notebook](InnervQ.ipynb). The default run uses embedded public measurements and needs no image upload. For sensitive images, run the CLI locally or use the browser tool.
 
 | Analysis | Question | Reproduction files |
 | --- | --- | --- |
 | [Nerves and vessels](https://innervq.com/) | Does the result depend on the tissue chosen for comparison? | [151 fields and regional counts](https://innervq.com/evidence/InnervQ-proximity.zip) |
 | [Mask comparison](https://innervq.com/mask-comparison/) | Does a second pair of registered masks change proximity? | [Python instructions](VALIDATION.md) · [Script](innervq_validate.py) |
+| [Vessel outlines](VALIDATION.md#bound-sensitivity-to-the-vessel-outline) | How far could the estimate move under a specified edit rule? | [Python solver](innervq_outline.py) · [Exhaustive tests](test_outline.py) · [Field results](https://innervq.com/evidence/validation/outline_fields.csv) |
 | [Field replacement](https://innervq.com/field-choice/) | Does an area match persist in other images from the same folders? | [Two-archive tables and code](https://innervq.com/evidence/InnervQ-validation.zip) |
 | [Human skin atlas](https://innervq.com/skin-atlas/) | How sensitive is a separate cell-neighborhood estimate to the reference? | [Section measurements, source replay and tests](https://innervq.com/evidence/InnervQ-validation.zip) |
 
@@ -25,7 +30,7 @@ From this directory, use Python 3.12 and a clean virtual environment.
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_innervq test_samples test_mask_comparison
+python -m unittest -v test_innervq test_samples test_mask_comparison test_outline
 python innervq.py --mask reference/mask.png --boundary reference/boundary.csv --step 1 --cutoff 20 --out reference-run
 ```
 
